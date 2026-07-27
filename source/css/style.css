@@ -1646,9 +1646,20 @@ a.chip:hover,
 }
 
 .comments-section #disqus_thread {
-  color: var(--faint);
+  color: var(--text);
+  background: transparent;
+  color-scheme: dark;
   font-family: var(--font-pixel);
   font-size: 11px;
+}
+
+.comments-section #disqus_thread a {
+  color: var(--green);
+}
+
+.comments-section #disqus_thread iframe {
+  background: transparent;
+  color-scheme: dark;
 }
 
 /* Archive and taxonomy */
