@@ -60,6 +60,8 @@ rss: /atom.xml
 comments:
   provider:
   disqus_shortname:
+  # Disqus injects a separate recommendations iframe above the comments.
+  disqus_recommendations: false
 
 analytics:
   google:

@@ -69,6 +69,14 @@ typography:
 评论与统计默认关闭。需要时可在配置中的 `comments` 和 `analytics` 部分填写
 Disqus shortname、Google Analytics ID 或百度统计 ID。
 
+Disqus 的推荐文章模块默认隐藏，避免第三方 iframe 的浅色背景破坏暗色主题。如需
+恢复，可设置：
+
+```yaml
+comments:
+  disqus_recommendations: true
+```
+
 ### 外部发表与作者归档
 
 为文章添加 `origin` 后，首页卡片和文章页会显示低对比度的原始出处与原文链接：
