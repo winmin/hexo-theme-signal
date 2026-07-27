@@ -3,6 +3,7 @@
   var cardExcerpt = strip_html(rawExcerpt).replace(/\s+/g, ' ').trim().slice(0, featured ? 260 : 180);
   var number = String(index + 1).padStart ? String(index + 1).padStart(2, '0') : ('0' + (index + 1)).slice(-2);
   var postStatus = post.status ? String(post.status).toUpperCase() : 'PUBLISHED';
+  var origin = typeof signal_origin === 'function' ? signal_origin(post) : null;
 %>
 <article class="post-card<%= featured ? ' post-card--featured' : '' %>">
   <header class="post-card__meta">
@@ -11,7 +12,13 @@
     <span class="post-card__status"><i aria-hidden="true"></i><%= postStatus %></span>
   </header>
   <div class="post-card__body">
-    <p class="post-card__command"><span>&gt;</span> cat ./research/<%= post.slug || 'entry' %>.log</p>
+    <p class="post-card__command<%= origin ? ' post-card__command--with-origin' : '' %>"><span>&gt;</span> cat ./research/<%= post.slug || 'entry' %>.log</p>
+    <% if (origin) { %>
+      <p class="post-card__origin">
+        <span>外部发表</span>
+        <a href="<%= origin.url %>" target="_blank" rel="noopener noreferrer external"><%= origin.site %> ↗</a>
+      </p>
+    <% } %>
     <h3><a href="<%- url_for(post.path) %>"><%= post.title || 'UNTITLED_TRANSMISSION' %></a></h3>
     <% if (cardExcerpt) { %><p class="post-card__excerpt"><%= cardExcerpt %><%= strip_html(rawExcerpt).length > cardExcerpt.length ? '…' : '' %></p><% } %>
   </div>
@@ -27,4 +34,3 @@
     <a class="post-card__read" href="<%- url_for(post.path) %>" aria-label="阅读：<%= post.title %>">OPEN_LOG <span>→</span></a>
   </footer>
 </article>
-

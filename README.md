@@ -69,6 +69,29 @@ typography:
 评论与统计默认关闭。需要时可在配置中的 `comments` 和 `analytics` 部分填写
 Disqus shortname、Google Analytics ID 或百度统计 ID。
 
+### 外部发表与作者归档
+
+为文章添加 `origin` 后，首页卡片和文章页会显示低对比度的原始出处与原文链接：
+
+```yaml
+origin:
+  site: STAR Labs
+  url: "https://example.com/original-post/"
+  published_at: "2026-05-29"
+  authors:
+    - Author One
+    - Author Two
+  read_time: 26
+  note: 本文首发于外部站点，本站为作者同步归档版本。
+  canonical: true
+```
+
+`site` 和 `url` 是必填项，其余字段均可省略。只有全文或近似镜像确实需要以原文为
+权威页面时才设置 `canonical: true`；翻译、摘要或本站持续维护的版本建议保持本站
+canonical。
+
+![外部发表来源栏预览](screenshots/external-publication.png)
+
 ## 本地预览
 
 ```bash

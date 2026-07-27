@@ -35,6 +35,7 @@
         <% page.tags.forEach(function(tag) { %><a class="chip" href="<%- url_for(tag.path) %>"><%= tag.name %></a><% }); %>
       </div>
     <% } %>
+    <%- partial('_partial/origin-note') %>
   </header>
 
   <div class="article-layout<%= tocHtml ? '' : ' article-layout--no-toc' %>">

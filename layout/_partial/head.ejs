@@ -6,6 +6,8 @@
   var canonical = (typeof full_url_for === 'function')
     ? full_url_for(canonicalPath)
     : (config.url || '').replace(/\/$/, '') + url_for(canonicalPath);
+  var origin = typeof signal_origin === 'function' ? signal_origin(page) : null;
+  if (origin && origin.canonical) canonical = origin.url;
   var isArticlePage = typeof is_post === 'function' && is_post();
 %>
 <meta charset="utf-8">

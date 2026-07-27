@@ -1,0 +1,26 @@
+<%
+  var origin = typeof signal_origin === 'function' ? signal_origin(page) : null;
+  if (origin) {
+    var originDate = origin.publishedAt ? date(origin.publishedAt, 'YYYY.MM.DD') : '';
+    var originNote = origin.note || ('本文首发于 ' + origin.site + '，本站为作者同步归档版本。');
+%>
+  <aside class="article-origin" aria-label="文章原始发布信息">
+    <div class="article-origin__copy">
+      <p class="article-origin__eyebrow">
+        <span>外部发表</span>
+        <a href="<%= origin.url %>" target="_blank" rel="noopener noreferrer external"><%= origin.site %></a>
+        <% if (originDate) { %><time datetime="<%= origin.publishedAt %>"><%= originDate %></time><% } %>
+      </p>
+      <p class="article-origin__note"><%= originNote %></p>
+      <% if (origin.authors.length || origin.readTime) { %>
+        <p class="article-origin__meta">
+          <% if (origin.authors.length) { %><span>作者：<%= origin.authors.join(' · ') %></span><% } %>
+          <% if (origin.readTime) { %><span>原文阅读：约 <%= origin.readTime %> 分钟</span><% } %>
+        </p>
+      <% } %>
+    </div>
+    <a class="article-origin__open" href="<%= origin.url %>" target="_blank" rel="noopener noreferrer external">
+      查看原文 <span aria-hidden="true">↗</span>
+    </a>
+  </aside>
+<% } %>
