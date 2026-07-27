@@ -1,0 +1,72 @@
+# Signal — a terminal editorial theme for Hexo.
+
+nav:
+  INDEX: /
+  ARCHIVE: /archives/
+  CATEGORIES: /categories/
+  TAGS: /tags/
+  ABOUT: /about/
+  LINKS: /link/
+
+social:
+  GITHUB: https://github.com/WinMin
+  X: https://twitter.com/bestswngs
+  MAIL: mailto:ask@mail.exp.sh
+
+identity:
+  short_name: SWING
+  system_label: SECURITY RESEARCH LOG
+  serial: BESTWING.ME
+  status: ONLINE
+
+# `clean` keeps the terminal UI but uses a normal sans-serif for titles.
+# Change to `pixel` to restore the original all-pixel display typography.
+typography:
+  title_style: clean
+
+hero:
+  command: '$ ./swing --focus "vulnerability research"'
+  response: '# Know it then hack it!'
+  eyebrow: VULNERABILITY RESEARCHER · CTF PLAYER
+  lines:
+    - KNOW IT.
+    - HACK IT.
+  title_cn:
+  description: 记录漏洞挖掘与分析、二进制安全、系统安全及 CTF 相关内容。
+  focus:
+    - PWN
+    - REVERSE
+    - KERNEL
+    - IoT
+    - CVE
+  # 可选说明栏，取消注释即可恢复
+  # panel_enabled: true
+  # panel_title: 研究与实践记录
+  # panel_text: 主要整理漏洞分析、调试过程、利用思路与工具使用，尽量保留关键细节和复现过程。
+
+home:
+  posts_label: ./LATEST_TRANSMISSIONS
+
+post:
+  toc: true
+  show_updated: false
+  comments: true
+
+search:
+  enabled: true
+
+rss: /atom.xml
+
+comments:
+  provider:
+  disqus_shortname:
+
+analytics:
+  google:
+  baidu:
+
+footer:
+  start_year: 2016
+  command: '$ contact --channel secure'
+  message: 关于漏洞、系统与攻防，欢迎交流。
+  email: ask@mail.exp.sh

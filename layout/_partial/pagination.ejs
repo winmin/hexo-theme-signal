@@ -1,0 +1,17 @@
+<% if (page.total && page.total > 1) { %>
+<nav class="pagination" aria-label="Pagination">
+  <div class="pagination__direction">
+    <% if (page.prev_link) { %><a href="<%- url_for(page.prev_link) %>" rel="prev">← PREV_PACKET</a><% } else { %><span>← PREV_PACKET</span><% } %>
+  </div>
+  <div class="pagination__pages">
+    <span>PAGE</span>
+    <strong><%= String(page.current || 1).padStart ? String(page.current || 1).padStart(2, '0') : page.current || 1 %></strong>
+    <span>/</span>
+    <span><%= String(page.total).padStart ? String(page.total).padStart(2, '0') : page.total %></span>
+  </div>
+  <div class="pagination__direction pagination__direction--next">
+    <% if (page.next_link) { %><a href="<%- url_for(page.next_link) %>" rel="next">NEXT_PACKET →</a><% } else { %><span>NEXT_PACKET →</span><% } %>
+  </div>
+</nav>
+<% } %>
+

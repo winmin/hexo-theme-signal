@@ -1,0 +1,25 @@
+<%
+  var allCategories = site.categories && site.categories.toArray ? site.categories.toArray() : [];
+  allCategories.sort(function(a, b) { return b.length - a.length; });
+%>
+<section class="taxonomy-page">
+  <header class="taxonomy-header">
+    <div>
+      <p class="section-kicker">// ATTACK_SURFACE_MAP</p>
+      <h1>分类频道<span class="cursor-block" aria-hidden="true"></span></h1>
+    </div>
+    <div class="taxonomy-header__count"><strong><%= allCategories.length %></strong><span>CHANNELS_ONLINE</span></div>
+  </header>
+  <div class="taxonomy-command"><span class="prompt">$</span> ls ./research/channels --sort=count</div>
+  <div class="category-matrix">
+    <% allCategories.forEach(function(category, index) { %>
+      <a class="category-node" href="<%- url_for(category.path) %>">
+        <span class="category-node__id">CH_<%= String(index + 1).padStart ? String(index + 1).padStart(2, '0') : index + 1 %></span>
+        <strong><%= category.name %></strong>
+        <span class="category-node__count"><%= category.length %> LOGS</span>
+        <span class="category-node__arrow">↗</span>
+      </a>
+    <% }); %>
+  </div>
+</section>
+

@@ -1,0 +1,14 @@
+<% if (page.type === 'search') { %>
+  <%- partial('_partial/search-page') %>
+<% } else { %>
+  <article class="standalone-page">
+    <header class="page-header">
+      <p class="section-kicker">// STATIC_NODE</p>
+      <h1><%= page.title || 'UNTITLED_NODE' %></h1>
+      <div class="page-header__line"><span></span><em><%= page.path || '/' %></em></div>
+    </header>
+    <div class="article-content standalone-content" data-article-content>
+      <%- page.content %>
+    </div>
+  </article>
+<% } %>

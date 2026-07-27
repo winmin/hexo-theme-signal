@@ -1,0 +1,70 @@
+<%
+  var indexPosts = page.posts && page.posts.toArray ? page.posts.toArray() : [];
+  var focusItems = theme.hero.focus || [];
+%>
+<section class="home-hero" aria-labelledby="home-title">
+  <div class="command-stack" aria-label="Terminal introduction">
+    <p><span class="prompt">$</span> <%= theme.hero.command.replace(/^\$\s*/, '') %></p>
+    <p><span class="hash">#</span> <%= theme.hero.response.replace(/^#\s*/, '') %></p>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><%= theme.hero.eyebrow %></p>
+      <h1 id="home-title">
+        <% (theme.hero.lines || []).forEach(function(line, index) { %>
+          <span class="<%= index === 0 ? 'accent' : '' %>"><%= line %></span>
+        <% }); %>
+      </h1>
+      <% if (theme.hero.title_cn) { %><p class="hero-title-cn"><%= theme.hero.title_cn %></p><% } %>
+    </div>
+    <%- partial('_partial/pixel-signal') %>
+  </div>
+
+  <div class="focus-chips" aria-label="Research focus">
+    <% focusItems.forEach(function(item, index) { %>
+      <span class="chip<%= index === 0 ? ' chip--accent' : '' %>"><%= item %></span>
+    <% }); %>
+  </div>
+
+  <p class="hero-description"><%= theme.hero.description %></p>
+
+  <% if (theme.hero.panel_enabled) { %>
+    <div class="manifesto-panel">
+      <span class="manifesto-panel__edge" aria-hidden="true"></span>
+      <p class="manifesto-panel__prompt">&gt;</p>
+      <div>
+        <h2><%= theme.hero.panel_title %></h2>
+        <p><%= theme.hero.panel_text %></p>
+      </div>
+      <div class="manifesto-panel__telemetry" aria-hidden="true">
+        <span>INPUT: UNKNOWN</span>
+        <span>METHOD: REPRODUCE</span>
+        <span>OUTPUT: ROOT_CAUSE</span>
+      </div>
+    </div>
+  <% } %>
+</section>
+
+<section class="system-stats" aria-label="Site statistics">
+  <div><span>POSTS</span><strong><%= site.posts.length %></strong><small>DOCUMENTED</small></div>
+  <div><span>CATEGORIES</span><strong><%= site.categories.length %></strong><small>SURFACES</small></div>
+  <div><span>TAGS</span><strong><%= site.tags.length %></strong><small>INDICATORS</small></div>
+  <div><span>SYSTEM</span><strong class="system-online"><%= theme.identity.status %></strong><small>SIGNAL_CLEAR</small></div>
+</section>
+
+<section class="posts-section" aria-labelledby="recent-posts-title">
+  <header class="section-header">
+    <div>
+      <p class="section-kicker">// <%= theme.home.posts_label %></p>
+      <h2 id="recent-posts-title">最近研究日志</h2>
+    </div>
+    <a href="<%- url_for('/archives/') %>">SCAN_FULL_ARCHIVE →</a>
+  </header>
+  <div class="post-grid">
+    <% indexPosts.forEach(function(post, index) { %>
+      <%- partial('_partial/post-card', { post: post, index: index, featured: index === 0 }) %>
+    <% }); %>
+  </div>
+  <%- partial('_partial/pagination') %>
+</section>

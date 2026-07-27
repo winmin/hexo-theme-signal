@@ -1,0 +1,25 @@
+<%
+  var links = page.links || [];
+%>
+<section class="taxonomy-page links-page">
+  <header class="taxonomy-header">
+    <div>
+      <p class="section-kicker">// TRUSTED_PEERS</p>
+      <h1><%= page.title || '友情链接' %><span class="cursor-block" aria-hidden="true"></span></h1>
+    </div>
+    <div class="taxonomy-header__count"><strong><%= links.length %></strong><span>NODES_REACHABLE</span></div>
+  </header>
+  <div class="taxonomy-command"><span class="prompt">$</span> ping --mesh ./trusted-peers.yml</div>
+  <div class="link-grid">
+    <% links.forEach(function(link, index) { %>
+      <a class="link-node" href="<%= link.url %>" target="_blank" rel="noopener noreferrer">
+        <span class="link-node__number"><%= String(index + 1).padStart ? String(index + 1).padStart(2, '0') : index + 1 %></span>
+        <span class="link-node__status"><i></i>ONLINE</span>
+        <strong><%= link.name %></strong>
+        <small><%= String(link.url).replace(/^https?:\/\//, '').replace(/\/$/, '') %></small>
+        <span class="link-node__arrow">↗</span>
+      </a>
+    <% }); %>
+  </div>
+</section>
+

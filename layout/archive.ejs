@@ -1,0 +1,41 @@
+<%
+  var archivePosts = page.posts && page.posts.toArray ? page.posts.toArray() : site.posts.toArray();
+  var currentYear = null;
+%>
+<section class="taxonomy-page">
+  <header class="taxonomy-header">
+    <div>
+      <p class="section-kicker">// COMPLETE_TRANSMISSION_INDEX</p>
+      <h1>研究档案<span class="cursor-block" aria-hidden="true"></span></h1>
+    </div>
+    <div class="taxonomy-header__count"><strong><%= site.posts.length %></strong><span>LOGS_FOUND</span></div>
+  </header>
+
+  <div class="archive-command"><span class="prompt">$</span> find ./logs -type f | sort --key=date --reverse</div>
+  <div class="archive-list">
+    <% archivePosts.forEach(function(post, index) {
+      var year = date(post.date, 'YYYY');
+      if (year !== currentYear) {
+        if (currentYear !== null) { %></div></section><% }
+        currentYear = year; %>
+        <section class="archive-year">
+          <header><span><%= year %></span><small>// YEAR_BLOCK</small></header>
+          <div class="archive-year__posts">
+      <% } %>
+        <article class="archive-entry">
+          <time datetime="<%= date_xml(post.date) %>"><span><%= date(post.date, 'MM') %></span>.<%= date(post.date, 'DD') %></time>
+          <span class="archive-entry__line" aria-hidden="true"></span>
+          <div>
+            <h2><a href="<%- url_for(post.path) %>"><%= post.title %></a></h2>
+            <p>
+              <% if (post.categories && post.categories.length) { %><a href="<%- url_for(post.categories.first().path) %>"><%= post.categories.first().name %></a><% } else { %><span>UNCATEGORIZED</span><% } %>
+              <% if (post.tags && post.tags.length) { %><span> · <%= post.tags.first().name %></span><% } %>
+            </p>
+          </div>
+          <a class="archive-entry__open" href="<%- url_for(post.path) %>" aria-label="打开 <%= post.title %>">↗</a>
+        </article>
+    <% }); if (currentYear !== null) { %></div></section><% } %>
+  </div>
+  <%- partial('_partial/pagination') %>
+</section>
+

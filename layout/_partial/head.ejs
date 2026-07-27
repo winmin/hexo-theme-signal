@@ -1,0 +1,32 @@
+<%
+  var metaTitle = page.title ? page.title + ' // ' + config.title : config.title;
+  var sourceDescription = page.description || page.excerpt || config.description || config.subtitle || '';
+  var metaDescription = strip_html(sourceDescription).replace(/\s+/g, ' ').trim().slice(0, 180);
+  var canonicalPath = String(page.path || '').replace(/(^|\/)index\.html$/, '$1');
+  var canonical = (typeof full_url_for === 'function')
+    ? full_url_for(canonicalPath)
+    : (config.url || '').replace(/\/$/, '') + url_for(canonicalPath);
+  var isArticlePage = typeof is_post === 'function' && is_post();
+%>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050706">
+<meta name="color-scheme" content="dark">
+<title><%= metaTitle %></title>
+<meta name="description" content="<%= metaDescription %>">
+<meta name="author" content="<%= config.author %>">
+<link rel="canonical" href="<%= canonical %>">
+<meta property="og:type" content="<%= isArticlePage ? 'article' : 'website' %>">
+<meta property="og:title" content="<%= metaTitle %>">
+<meta property="og:description" content="<%= metaDescription %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:site_name" content="<%= config.title %>">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="<%= metaTitle %>">
+<meta name="twitter:description" content="<%= metaDescription %>">
+<link rel="icon" href="<%- url_for('/images/favicon.svg') %>" type="image/svg+xml">
+<% if (theme.rss) { %>
+<link rel="alternate" href="<%- url_for(theme.rss) %>" title="<%= config.title %>" type="application/atom+xml">
+<% } %>
+<script>document.documentElement.className += ' has-js';</script>
+<%- css('css/style.css') %>

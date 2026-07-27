@@ -1,0 +1,19 @@
+<%
+  var categoryPosts = page.posts && page.posts.toArray ? page.posts.toArray() : [];
+%>
+<section class="taxonomy-page">
+  <header class="taxonomy-header">
+    <div>
+      <p class="section-kicker">// CATEGORY_CHANNEL</p>
+      <h1><span class="accent">#</span> <%= page.category || page.title %><span class="cursor-block" aria-hidden="true"></span></h1>
+    </div>
+    <div class="taxonomy-header__count"><strong><%= page.total || categoryPosts.length %></strong><span>LOGS_FOUND</span></div>
+  </header>
+  <div class="post-grid post-grid--taxonomy">
+    <% categoryPosts.forEach(function(post, index) { %>
+      <%- partial('_partial/post-card', { post: post, index: index, featured: false }) %>
+    <% }); %>
+  </div>
+  <%- partial('_partial/pagination') %>
+</section>
+

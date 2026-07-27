@@ -1,0 +1,41 @@
+<header class="site-header">
+  <div class="window-bar">
+    <div class="window-lights" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <a class="window-title" href="<%- url_for('/') %>" aria-label="<%= config.title %> — 首页">
+      <span class="window-title__system"><%= theme.identity.system_label %></span>
+      <span class="window-title__divider">·</span>
+      <span class="window-title__name"><%= config.title %></span>
+    </a>
+    <div class="window-status">
+      <span class="status-led" aria-hidden="true"></span>
+      <span><%= theme.identity.serial %></span>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <a class="site-mark" href="<%- url_for('/') %>">
+      <span class="site-mark__bracket">[</span><span><%= theme.identity.short_name %></span><span class="site-mark__slash">/</span><span class="site-mark__bracket">]</span>
+    </a>
+
+    <button class="nav-toggle terminal-button" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false">
+      <span class="nav-toggle__label">MENU</span>
+      <span class="nav-toggle__glyph" aria-hidden="true">[+]</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" data-site-nav aria-label="Main navigation">
+      <% Object.keys(theme.nav || {}).forEach(function(label) { %>
+        <a href="<%- url_for(theme.nav[label]) %>" data-nav-link><span class="nav-prompt">./</span><%= label %></a>
+      <% }); %>
+    </nav>
+
+    <% if (theme.search && theme.search.enabled) { %>
+      <button class="search-trigger terminal-button" type="button" data-search-open aria-label="打开搜索">
+        <span class="search-trigger__key">⌘K</span>
+        <span>SEARCH</span>
+      </button>
+    <% } %>
+  </div>
+</header>
+

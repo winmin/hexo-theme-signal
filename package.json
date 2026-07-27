@@ -1,0 +1,19 @@
+{
+  "name": "hexo-theme-signal",
+  "version": "1.0.0",
+  "description": "A terminal-inspired Hexo theme for security research blogs.",
+  "keywords": [
+    "hexo",
+    "theme",
+    "security",
+    "terminal",
+    "blog"
+  ],
+  "homepage": "https://github.com/WinMin/hexo-theme-signal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WinMin/hexo-theme-signal.git"
+  },
+  "license": "MIT",
+  "private": false
+}

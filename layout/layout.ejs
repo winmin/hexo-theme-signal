@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="<%= (config.language && String(config.language).toLowerCase().indexOf('zh') === 0) ? 'zh-CN' : 'en' %>">
+  <head>
+    <%- partial('_partial/head') %>
+  </head>
+  <%
+    var pageKind = page.type || page.layout || (is_post && is_post() ? 'post' : 'page');
+    var isArticle = (page.layout === 'post') || (typeof is_post === 'function' && is_post());
+    var isSearchPage = page.type === 'search' || page.layout === 'search';
+    var titleStyle = theme.typography && theme.typography.title_style === 'pixel' ? 'pixel' : 'clean';
+  %>
+  <body id="top" class="page-type-<%= pageKind %> title-style-<%= titleStyle %><%= isArticle ? ' is-article' : '' %>">
+    <a class="skip-link" href="#main-content">SKIP_TO_CONTENT</a>
+    <div class="site-noise" aria-hidden="true"></div>
+    <% if (isArticle) { %>
+      <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+    <% } %>
+
+    <div class="site-frame">
+      <%- partial('_partial/header') %>
+      <main id="main-content" class="site-main" tabindex="-1">
+        <%- body %>
+      </main>
+      <%- partial('_partial/footer') %>
+    </div>
+
+    <% if (theme.search && theme.search.enabled && !isSearchPage) { %>
+      <%- partial('_partial/search-panel') %>
+    <% } %>
+
+    <%- js('js/main.js') %>
+    <%- partial('_partial/analytics') %>
+  </body>
+</html>

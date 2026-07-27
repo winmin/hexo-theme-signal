@@ -1,0 +1,19 @@
+<%
+  var tagPosts = page.posts && page.posts.toArray ? page.posts.toArray() : [];
+%>
+<section class="taxonomy-page">
+  <header class="taxonomy-header">
+    <div>
+      <p class="section-kicker">// INDICATOR_STREAM</p>
+      <h1><span class="accent">+</span> <%= page.tag || page.title %><span class="cursor-block" aria-hidden="true"></span></h1>
+    </div>
+    <div class="taxonomy-header__count"><strong><%= page.total || tagPosts.length %></strong><span>MATCHING_LOGS</span></div>
+  </header>
+  <div class="post-grid post-grid--taxonomy">
+    <% tagPosts.forEach(function(post, index) { %>
+      <%- partial('_partial/post-card', { post: post, index: index, featured: false }) %>
+    <% }); %>
+  </div>
+  <%- partial('_partial/pagination') %>
+</section>
+

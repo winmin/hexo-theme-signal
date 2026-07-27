@@ -1,0 +1,29 @@
+<%
+  var nowYear = new Date().getFullYear();
+  var yearLabel = theme.footer.start_year && theme.footer.start_year !== nowYear
+    ? theme.footer.start_year + '—' + nowYear
+    : nowYear;
+%>
+<footer class="site-footer">
+  <section class="footer-signal" aria-labelledby="footer-signal-title">
+    <div class="footer-signal__copy">
+      <p class="terminal-command"><span class="prompt">$</span> <%= theme.footer.command.replace(/^\$\s*/, '') %></p>
+      <h2 id="footer-signal-title"><%= theme.footer.message %></h2>
+      <p>// RESPONSE_TIME: WHEN_THE_SIGNAL_IS_CLEAR</p>
+    </div>
+    <a class="footer-email" href="mailto:<%= theme.footer.email %>">
+      <span><%= theme.footer.email %></span><span aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <div class="footer-meta">
+    <p>© <%= yearLabel %> <%= config.author %> · BUILT_WITH_HEXO · SIGNAL_THEME</p>
+    <div class="footer-links">
+      <% Object.keys(theme.social || {}).forEach(function(label) { %>
+        <a href="<%= theme.social[label] %>"<% if (/^https?:/.test(theme.social[label])) { %> target="_blank" rel="noopener noreferrer"<% } %>><%= label %></a>
+      <% }); %>
+      <% if (theme.rss) { %><a href="<%- url_for(theme.rss) %>">RSS</a><% } %>
+    </div>
+    <a class="back-to-top" href="#top" aria-label="回到顶部">↑ TOP</a>
+  </div>
+</footer>

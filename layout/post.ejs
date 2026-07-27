@@ -1,0 +1,92 @@
+<%
+  var renderedContent = String(page.content || '');
+  var plainContent = renderedContent
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&(?:#\d+|#x[\da-f]+|[a-z]+);/gi, 'x')
+    .replace(/\s+/g, '');
+  var readMinutes = Math.max(1, Math.ceil(plainContent.length / 500));
+  var wordCount = plainContent.length;
+  var tocHtml = '';
+  if (theme.post && theme.post.toc && typeof toc === 'function') {
+    tocHtml = toc(page.content, { list_number: false, max_depth: 3 });
+  }
+%>
+<article class="article-page">
+  <header class="article-header">
+    <div class="article-header__protocol">
+      <span>// RESEARCH_TRANSMISSION</span>
+      <span>ID: <%= page.slug ? page.slug.toUpperCase().replace(/[^A-Z0-9]+/g, '_').slice(0, 26) : 'UNTITLED' %></span>
+    </div>
+    <h1><%= page.title %></h1>
+    <% if (page.description) { %><p class="article-deck"><%= page.description %></p><% } %>
+    <div class="article-meta">
+      <div><span>PUBLISHED</span><time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY.MM.DD') %></time></div>
+      <% if (theme.post.show_updated && page.updated) { %><div><span>UPDATED</span><time datetime="<%= date_xml(page.updated) %>"><%= date(page.updated, 'YYYY.MM.DD') %></time></div><% } %>
+      <div><span>READ_TIME</span><strong><%= readMinutes %> MIN</strong></div>
+      <div><span>PAYLOAD</span><strong><%= wordCount.toLocaleString ? wordCount.toLocaleString() : wordCount %> CHAR</strong></div>
+      <% if (page.categories && page.categories.length) { %>
+        <div><span>CHANNEL</span><a href="<%- url_for(page.categories.first().path) %>"><%= page.categories.first().name %></a></div>
+      <% } %>
+    </div>
+    <% if (page.tags && page.tags.length) { %>
+      <div class="article-tags">
+        <span class="article-tags__label">// INDICATORS</span>
+        <% page.tags.forEach(function(tag) { %><a class="chip" href="<%- url_for(tag.path) %>"><%= tag.name %></a><% }); %>
+      </div>
+    <% } %>
+  </header>
+
+  <div class="article-layout<%= tocHtml ? '' : ' article-layout--no-toc' %>">
+    <% if (tocHtml) { %>
+      <aside class="article-sidebar">
+        <div class="toc-panel">
+          <p class="toc-panel__title"><span>//</span> CONTENT_MAP</p>
+          <%- tocHtml %>
+          <a class="toc-panel__top" href="#main-content">↑ RETURN_TO_HEADER</a>
+        </div>
+      </aside>
+    <% } %>
+    <div class="article-content" data-article-content>
+      <div class="article-content__start"><span>BEGIN_PAYLOAD</span><span><%= date(page.date, 'YYYYMMDD') %></span></div>
+      <%- page.content %>
+      <div class="article-content__end"><span>EOF</span><span>CHECKSUM_OK</span></div>
+    </div>
+  </div>
+
+  <nav class="article-neighbors" aria-label="Adjacent posts">
+    <% if (page.prev) { %>
+      <a href="<%- url_for(page.prev.path) %>" rel="prev">
+        <span>← PREVIOUS_LOG</span>
+        <strong><%= page.prev.title %></strong>
+      </a>
+    <% } else { %><span class="article-neighbors__empty">← PREVIOUS_LOG // NULL</span><% } %>
+    <% if (page.next) { %>
+      <a href="<%- url_for(page.next.path) %>" rel="next">
+        <span>NEXT_LOG →</span>
+        <strong><%= page.next.title %></strong>
+      </a>
+    <% } else { %><span class="article-neighbors__empty article-neighbors__empty--right">NEXT_LOG // NULL →</span><% } %>
+  </nav>
+
+  <% if (theme.post.comments && theme.comments && theme.comments.provider === 'disqus' && theme.comments.disqus_shortname) { %>
+    <section class="comments-section" aria-labelledby="comments-title">
+      <p class="section-kicker">// EXTERNAL_CHANNEL</p>
+      <h2 id="comments-title">讨论与补充</h2>
+      <div id="disqus_thread"></div>
+      <script>
+        (function () {
+          if (/^(?:localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)) {
+            document.getElementById('disqus_thread').textContent = 'LOCAL_PREVIEW // COMMENTS_NOT_LOADED';
+            return;
+          }
+          var d = document, s = d.createElement('script');
+          s.src = 'https://<%= theme.comments.disqus_shortname %>.disqus.com/embed.js';
+          s.setAttribute('data-timestamp', String(+new Date()));
+          (d.head || d.body).appendChild(s);
+        }());
+      </script>
+      <noscript>请启用 JavaScript 查看评论。</noscript>
+    </section>
+  <% } %>
+</article>

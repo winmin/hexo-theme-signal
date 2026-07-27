@@ -1,0 +1,25 @@
+<%
+  var allTags = site.tags && site.tags.toArray ? site.tags.toArray() : [];
+  allTags.sort(function(a, b) { return b.length - a.length; });
+  var maxTagCount = allTags.length ? allTags[0].length : 1;
+%>
+<section class="taxonomy-page">
+  <header class="taxonomy-header">
+    <div>
+      <p class="section-kicker">// INDICATOR_DATABASE</p>
+      <h1>标签索引<span class="cursor-block" aria-hidden="true"></span></h1>
+    </div>
+    <div class="taxonomy-header__count"><strong><%= allTags.length %></strong><span>INDICATORS_FOUND</span></div>
+  </header>
+  <div class="taxonomy-command"><span class="prompt">$</span> grep -R "indicator" ./logs | uniq -c | sort -nr</div>
+  <div class="tag-cloud-terminal">
+    <% allTags.forEach(function(tag, index) {
+      var level = Math.max(1, Math.ceil((tag.length / maxTagCount) * 5));
+    %>
+      <a class="tag-node tag-node--level-<%= level %>" href="<%- url_for(tag.path) %>">
+        <span>+</span><%= tag.name %><small><%= tag.length %></small>
+      </a>
+    <% }); %>
+  </div>
+</section>
+
